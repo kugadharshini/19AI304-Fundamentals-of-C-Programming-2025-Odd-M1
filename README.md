@@ -94,7 +94,20 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 6:  
   Stop
 # Program:
+#include <stdio.h>
+
+#define MAX_USERS 100
+
+int main(void) {
+    const int min_users = 5;
+
+    printf("Macro constant: %d\n", MAX_USERS);
+    printf("Constant variable: %d\n", min_users);
+    return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/d1303c9c-7084-4c82-953a-a2a56a7ea9f8" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -118,7 +131,23 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 5:    
    Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int count = 25;
+    float price = 19.5f;
+    double distance = 12345.6789;
+    char grade = 'A';
+
+    printf("int: %d\n", count);
+    printf("float: %.2f\n", price);
+    printf("double: %.4lf\n", distance);
+    printf("char: %c\n", grade);
+    return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/0360fb02-c0e4-455d-8fcb-14b3f43051fa" />
+
 # Result: 
 
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd
@@ -157,7 +186,50 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int a, b;
+
+    printf("Enter two integers: ");
+    if (scanf("%d %d", &a, &b) != 2) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    printf("\nArithmetic operations:\n");
+    printf("Addition (%d + %d) = %d\n", a, b, a + b);
+    printf("Subtraction (%d - %d) = %d\n", a, b, a - b);
+    printf("Multiplication (%d * %d) = %d\n", a, b, a * b);
+    if (b != 0) {
+        printf("Division (%d / %d) = %d\n", a, b, a / b);
+        printf("Remainder (%d %% %d) = %d\n", a, b, a % b);
+    } else {
+        printf("Division = undefined (divisor is 0)\n");
+        printf("Remainder = undefined (divisor is 0)\n");
+    }
+
+    printf("\nBitwise operations:\n");
+    printf("AND (%d & %d) = %d\n", a, b, a & b);
+    printf("OR (%d | %d) = %d\n", a, b, a | b);
+    printf("XOR (%d ^ %d) = %d\n", a, b, a ^ b);
+
+    if (b >= 0 && b < (int)(sizeof(int) * 8)) {
+        printf("Left shift (%d << %d) = %u\n", a, b, (unsigned int)a << b);
+        printf("Right shift (%d >> %d) = %d\n", a, b, a >> b);
+    } else {
+        printf("Left shift = skipped (shift count out of range)\n");
+        printf("Right shift = skipped (shift count out of range)\n");
+    }
+
+    printf("NOT (~%d) = %d\n", a, ~a);
+    printf("NOT (~%d) = %d\n", b, ~b);
+    return 0;
+}
+
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/54a5e34f-02df-456a-b761-30563126d065" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -202,7 +274,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    char ch;
+
+    printf("Enter a character: ");
+    if (scanf(" %c", &ch) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    int is_lower = (ch >= 'a' && ch <= 'z');
+    int is_upper = (ch >= 'A' && ch <= 'Z');
+    int is_vowel = (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' ||
+                    ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U');
+    int is_digit = (ch >= '0' && ch <= '9');
+
+    const char *category = is_vowel
+        ? "Vowel"
+        : (is_lower || is_upper)
+            ? "Consonant"
+            : is_digit
+                ? "Digit"
+                : "Special symbol";
+
+    printf("'%c' is a %s.\n", ch, category);
+    return 0;
+}
+
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/53914115-8c2e-48c9-ae8a-8ae4f80382e8" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
