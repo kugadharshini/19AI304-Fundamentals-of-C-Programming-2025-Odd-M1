@@ -26,7 +26,44 @@ To build a C program that prints integer, float,character, and string literals o
 ### Step 4: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main(void) {
+    int dec = 42;
+    int oct = 052;
+    int hex = 0x2A;
+    unsigned int u = 100U;
+    long big = 100000L;
+    long long huge = 9000000000LL;
+
+    double pi = 3.14159;
+    double sci = 6.022e23;
+    float half = 0.5f;
+    long double precise = 2.718281828459045L;
+
+    char letter = 'A';
+    char newline = '\n';
+    char hex_char = '\x41';
+
+    const char *greeting = "Hello, C!";
+    const char *joined = "Adjacent " "strings " "concatenate.";
+
+    printf("Integers: dec=%d, oct=%d (0%o), hex=%d (0x%X)\n",
+           dec, oct, oct, hex, hex);
+    printf("Suffixes: u=%u, big=%ld, huge=%lld\n", u, big, huge);
+
+    printf("Floats: pi=%.5f, sci=%.3e, half=%.1f, precise=%.12Lf\n",
+           pi, sci, half, precise);
+
+    printf("Chars: letter=%c (code %d), hex_char=%c%c",
+           letter, letter, hex_char, newline);
+
+    printf("Strings: %s | %s\n", greeting, joined);
+    return 0;
+}
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/07420311-d1e6-401d-8476-170ebab94d98" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
